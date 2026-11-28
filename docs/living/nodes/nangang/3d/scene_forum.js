@@ -148,7 +148,7 @@ function showInfo(it) {
 const V = new THREE.Vector3(), RC = new THREE.Raycaster(), NDC = new THREE.Vector2();
 const scr = (x, y, z) => { V.set(x, y, z).project(cam); return [(V.x + 1) / 2 * innerWidth, (1 - V.y) / 2 * innerHeight, V.z] };
 function pickAt(mx, my, touch) {
-  const lim = (touch ? 36 : 26) ** 2; let best = null, bd = lim;
+  const lim = (touch ? 44 : 26) ** 2; let best = null, bd = lim;
   for (const o of C.pickable()) { const [sx, sy, sz] = scr(o.x, o.y + 1.2 * M * o.k, o.z); if (sz > 1) continue; const d = (sx - mx) ** 2 + (sy - my) ** 2; if (d < bd) { bd = d; best = o } }
   NDC.set(mx / innerWidth * 2 - 1, -(my / innerHeight) * 2 + 1); RC.setFromCamera(NDC, cam);
   const hits = RC.intersectObjects(PROXY, false);
@@ -186,6 +186,7 @@ cam.position.set(...HOME.pos); ctl.target.set(...HOME.tgt); cam.fov = 50; cam.up
 function turn(dir) { const t = ctl.target, p = cam.position.clone().sub(t), a = dir * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); const np = [t.x + p.x * c - p.z * s, cam.position.y, t.z + p.x * s + p.z * c]; flyTo(np, [t.x, t.y, t.z], 600) }
 function zoom(k) { const t = ctl.target, p = cam.position.clone().sub(t).multiplyScalar(k); if (p.length() < ctl.minDistance || p.length() > ctl.maxDistance) return; flyTo([t.x + p.x, t.y + p.y, t.z + p.z], [t.x, t.y, t.z], 350) }
 $('turnL').onclick = () => turn(-1); $('turnR').onclick = () => turn(1); $('zin').onclick = () => zoom(.7); $('zout').onclick = () => zoom(1 / .7);
+if ($('home')) $('home').onclick = () => flyTo(HOME.pos, HOME.tgt, 750);
 
 /* ---------- 进门：镜头进到那一开间的柱廊里（人眼高），旁边一张卡片，一次只露一个人 ---------- */
 let saved = null;
@@ -208,11 +209,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && inside) leave(); if
 
 /* ---------- 每帧：人 + 签 + 镜头飞 ---------- */
 const CULL = new THREE.PerspectiveCamera();
+const IS_PREVIEW = ctx.quality === 'preview';
 const T0 = +(QS.get('crowdT') || 1300);   // 引擎一天 2133 s，1194–1788 是「下午」
 let last = null;
 function step(t) {
-  cam.updateMatrixWorld(); CULL.position.copy(cam.position); CULL.quaternion.copy(cam.quaternion); CULL.fov = cam.fov; CULL.aspect = cam.aspect; CULL.near = cam.near; CULL.far = 900; CULL.updateProjectionMatrix(); CULL.updateMatrixWorld(); CULL.matrixWorldInverse.copy(CULL.matrixWorld).invert();
-  last = C.tick(T0 + t, {cam: CULL, full: true, fullM: 320, maxFull: 340, sprite: false, farBoost: 1}); window.__forumCrowd = {...last, people: C.people.length}; return last }
+  cam.updateMatrixWorld(); CULL.position.copy(cam.position); CULL.quaternion.copy(cam.quaternion); CULL.fov = cam.fov; CULL.aspect = cam.aspect; CULL.near = cam.near; CULL.far = IS_PREVIEW ? 650 : 900; CULL.updateProjectionMatrix(); CULL.updateMatrixWorld(); CULL.matrixWorldInverse.copy(CULL.matrixWorld).invert();
+  last = C.tick(T0 + t, {cam: CULL, full: true, fullM: IS_PREVIEW ? 180 : 320, maxFull: IS_PREVIEW ? 180 : 340, sprite: false, farBoost: 1}); window.__forumCrowd = {...last, people: C.people.length}; return last }
 const t00 = performance.now();
 /* 挂在 core 的渲染循环上：主画面那一遍渲染开始前（renderTarget 为空，水面倒影那一遍不算）摆人、贴签、飞镜头 */
 ctx.scene.onBeforeRender = (r, sc, c, rt) => { if (rt) return; flyStep(); cam.updateMatrixWorld(); step(STILL ? SHOT_T : (performance.now() - t00) / 1000); tagStep() };

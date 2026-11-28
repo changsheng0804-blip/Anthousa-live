@@ -1,177 +1,304 @@
 <!doctype html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>安托萨 · Anthousa</title>
+<title>安托萨 · Anthousa — 多智能体协作与定量视觉品控标杆城市</title>
 <style>
-:root{--ink:#3b2a1a;--paper:#f3e7c9;--deep:#1d1610;--line:#4a3a2a;--gold:#e6c27a}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--paper);font-family:Georgia,"Songti SC","Noto Serif SC",serif;display:flex;flex-direction:column;overflow:hidden}
-header{flex:none;height:52px;padding:0 20px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
-header h1{margin:0;font-weight:normal;letter-spacing:.3em;font-size:20px;white-space:nowrap}
-header .sub{opacity:.65;font-style:italic;font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lang{display:flex;border:1px solid var(--line)}
-.lang button{background:none;border:0;color:var(--paper);font:inherit;font-size:13px;padding:5px 12px;cursor:pointer;opacity:.55}
-.lang button.on{background:#3a2d20;opacity:1}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
-#stage{position:relative;overflow:hidden;background:#b8b29b;cursor:grab}
-#map{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;user-select:none}
-#map svg{display:block;width:100%;height:auto}
-#lens{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2;max-width:260px}
-#lens .b{display:flex;border:1px solid var(--ink);background:#f3e7c9e6}
-#lens button{background:none;border:0;color:var(--ink);font:inherit;font-size:12px;padding:5px 9px;cursor:pointer;opacity:.7;white-space:nowrap}
-#lens button.on{background:var(--ink);color:var(--paper);opacity:1}
-#legend{font-size:11px;color:var(--ink);background:#f3e7c9e6;border:1px solid var(--ink);padding:5px 8px;line-height:1.7}
-#legend:empty{display:none}#legend i{display:inline-block;width:10px;height:10px;margin:0 5px -1px 0;border:1px solid var(--ink)}
-#map #city>*{transition:opacity .25s}
-.lens-water #city>*:not(.k-water):not(.lb),.lens-food #city>*:not(.k-food):not(.lb){opacity:.14}
-.lens-water #city .k-water .fp,.lens-water #city .k-water.fp{fill:#3f8fc4}.lens-water #city .k-water .ri{stroke:#3f8fc4;stroke-dasharray:none}
-.lens-food #city .k-food .fp,.lens-food #city .k-food.fp{fill:#d08a2a;fill-opacity:.85}
-.lens-fac #city>.hs,.lens-fac #city>.old,.lens-fac #city>.rz{opacity:.2}
-.lens-dis #city>*:not(.rz):not(.gone):not(.lb){opacity:.18}
-.lens-dis #city .rz.fire{fill:#c8402a;fill-opacity:.65;stroke:#c8402a;stroke-opacity:1}
-.lens-dis #city .rz.clr{fill:#6b5a4a;fill-opacity:.35}.lens-dis #city .rz.plg{fill:#6a5a8a;fill-opacity:.5;stroke:#6a5a8a}.lens-dis #city .gone{stroke:#c8402a;stroke-opacity:.9}
-#stage .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--ink);opacity:.65;background:#f3e7c9cc;padding:2px 8px}
-aside{display:flex;flex-direction:column;min-height:0;background:#241b13;border-left:1px solid var(--line)}
-.top{flex:none;padding:14px 20px 10px;border-bottom:1px solid var(--line)}
-.top h2{font-weight:normal;font-size:20px;margin:0;letter-spacing:.06em}
-.years{opacity:.6;font-style:italic;font-size:13px;margin:2px 0 10px}
-.stats{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:12px;align-items:center}
-.bar{height:5px;background:#3a2d20;position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;background:#c98f4e}
-.bar.w i{background:#6f8fa0}
-.tabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--paper);font:inherit;font-size:13px;padding:9px 4px;cursor:pointer;opacity:.55;letter-spacing:.1em}
-.tabs button.on{opacity:1;border-bottom-color:#c98f4e}
-.pane{flex:1;min-height:0;overflow-y:auto;padding:14px 20px;display:none}
-.pane.on{display:block}
-.chron{line-height:1.8;font-size:14px}.chron p{margin:0 0 .9em}
-.chron b.ref{color:var(--gold);font-weight:normal;border-bottom:1px dotted var(--gold);cursor:help}
-.act{font-size:13px;margin:3px 0;opacity:.9}.act .f{display:inline-block;min-width:72px;opacity:.6}
-.rej{color:#e39a86}.rej small{display:block;opacity:.8;margin-left:76px}
-.ev{color:#f0b46a;font-size:13px}
-.how{font-size:13px;opacity:.8;line-height:1.75}
-footer{flex:none;height:58px;padding:0 20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px}
-footer button{background:none;border:1px solid var(--paper);color:var(--paper);font:inherit;font-size:13px;padding:6px 14px;cursor:pointer;white-space:nowrap}
-#tl{flex:1;position:relative;height:40px}
-#tl input{width:100%;margin-top:18px;accent-color:#c98f4e}
-#tl .tick{position:absolute;top:0;font-size:11px;opacity:.6;transform:translateX(-50%);white-space:nowrap}
-#yearbig{font-size:24px;min-width:120px;text-align:right}
-#yearbig small{display:block;font-size:10px;opacity:.6;letter-spacing:.2em}
-@media(max-width:900px){
- body{overflow:auto;height:auto}main{grid-template-columns:1fr}#stage{height:55vh}
- aside{border-left:0;height:60vh}header .sub{display:none}footer{position:sticky;bottom:0;background:var(--deep)}}
+  :root {
+    --bg: #18130e;
+    --card: #221b14;
+    --line: #3e3124;
+    --paper: #f3e8d2;
+    --mute: #b8a88d;
+    --gold: #dfba74;
+    --accent: #b85d34;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--paper);
+    font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.65;
+  }
+  a { color: inherit; }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 22px 64px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(28px, 4.4vw, 44px);
+    font-weight: 600;
+    letter-spacing: .08em;
+  }
+  .lead {
+    margin: 0;
+    max-width: 680px;
+    color: var(--mute);
+    font-size: 15.5px;
+  }
+  .meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--paper);
+    transition: border-color .2s, background .2s;
+  }
+  .pill:hover { border-color: var(--gold); }
+  .pill.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff8eb;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 24px 0 34px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .stat b {
+    display: block;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .stat span { font-size: 12.5px; color: var(--mute); }
+  h2 {
+    margin: 34px 0 14px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--gold);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #120e0a;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: rgba(24, 19, 14, .84);
+    border: 1px solid rgba(223, 186, 116, .45);
+    color: var(--gold);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .body h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--paper);
+  }
+  .body p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--mute);
+    flex: 1;
+  }
+  .cta {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--gold);
+  }
+  .loops {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .loop {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .loop b { color: var(--paper); font-size: 15px; }
+  .loop p { margin: 6px 0 0; font-size: 13px; color: var(--mute); }
+  .loop code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--gold);
+    background: rgba(255, 255, 255, .05);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--mute);
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>ANTHOUSA · 安托萨</h1><span class="sub" data-t="sub"></span>
-  <div class="lang"><button id="lzh">中文</button><button id="len">EN</button></div>
-</header>
-<main>
-  <div id="stage"><div id="map"></div><div id="lens"><div class="b" id="lensb"></div><div id="legend"></div></div><span class="hint" data-t="hint"></span></div>
-  <aside>
-    <div class="top"><h2 id="title"></h2><div class="years" id="yrs"></div><div class="stats" id="stats"></div></div>
-    <div class="tabs"><button data-p="pc" class="on" data-t="t1"></button><button data-p="pa" data-t="t2"></button><button data-p="ph" data-t="t3"></button></div>
-    <div class="pane on" id="pc"><div id="events"></div><div class="chron" id="chron"></div></div>
-    <div class="pane" id="pa"><div id="acts"></div></div>
-    <div class="pane" id="ph"><div class="how" data-t="how"></div></div>
-  </aside>
-</main>
-<footer>
-  <button id="play"></button>
-  <div id="tl"><input type="range" id="slider" min="0" value="0" step="1"></div>
-  <div id="yearbig"></div>
-</footer>
-<script>
-const T={
- zh:{sub:"一座没有人设计、自己生长出来的城市",hint:"滚轮缩放 · 拖动平移",t1:"编年史",t2:"议事厅",t3:"它如何生长",
-  play:"▶ 播放",pause:"❚❚ 暂停",pop:"人口",food:"粮食上限",water:"水源上限",houses:"房屋",nochron:"编年史尚未写成。",
-  fac:{emperor:"皇帝",church:"教会",merchants:"商人",people:"平民",army:"军队",settlers:"移民",priests:"祭司"},
-  op:{build:"兴建",demolish:"拆除",rename:"更名"},ev:{fire:"大火",earthquake:"地震",plague:"瘟疫"},
-  evline:(y,t,h)=>`⚑ ${y} 年 · ${t}${h?"，"+h+" 座房屋损毁":""}`,round:r=>`第 ${r} 轮审议被驳回、后经修改：`,
-  lens:{all:"全图",water:"水系",food:"粮食",fac:"势力",dis:"灾痕"},
-  lg:{water:s=>`水渠 · 水道桥 · 蓄水池 · 浴场<br>供水上限 ${s.water.toLocaleString("zh-CN")}，人口 ${s.population.toLocaleString("zh-CN")}`,
-   food:s=>`港口 · 粮仓 · 货栈 · 市场<br>粮食上限 ${s.food.toLocaleString("zh-CN")}，人口 ${s.population.toLocaleString("zh-CN")}`,
-   fac:"按提出它的势力着色（含道路、城墙）",fire:"火灾烧毁的房屋",clr:"为兴建而拆除的房屋",plg:"瘟疫后弃置的房屋",gone:"已消失的建筑"},
-  yl:y=>y<=0?(y<0?`前 ${-y} 年`:"建城前夕"):`建城 ${y} 年`,big:y=>y<0?"前 "+(-y):y,now:"至今",
-  how:"每一次心跳，城市就过去十年。皇帝、教会、商人、平民、军队各自提出要建什么；一套用代码写成的规则引擎逐条裁决：是否在陆地上、是否压住了别的建筑、有没有路能到、水和粮食够不够。被驳回的提案原样记录在“议事厅”里。房屋沿着街道自行生长，火灾、地震与瘟疫由骰子决定，没有人能选择。拆掉的城墙、烧掉的街区不会消失，它们的地基一直留在地图上。<br><br>地形是真实的：海岸线来自 OpenStreetMap，高程来自 SRTM，地图 1 格 = 12 米。",
-  reason:r=>r.replace(/^.*?: /,"").replace(/no road within 25 units; nobody could reach it/,"25 格内没有道路，无人能到达").replace(/road does not connect to the existing street network/,"道路没有接入现有路网").replace(/a district needs a road running into it/,"街区需要有道路通入").replace(/aqueduct would have to run uphill/,"水渠得往高处流").replace(/footprint leaves dry land \((\d+) sq units in water\)/,"占地伸进水里（$1 平方格）").replace(/overlaps standing (\w+) \((.*)\)/,"压住了现有建筑 $2").replace(/a harbor must sit on the shore, mostly in the water/,"港口必须建在岸边、大部分在水中").replace(/id already used/,"编号已被占用")},
- en:{sub:"A city nobody designed, growing on its own",hint:"Scroll to zoom · drag to pan",t1:"Chronicle",t2:"Council",t3:"How it grows",
-  play:"▶ Play",pause:"❚❚ Pause",pop:"Population",food:"Grain capacity",water:"Water capacity",houses:"Houses",nochron:"The chronicle is not yet written.",
-  fac:{emperor:"Emperor",church:"Church",merchants:"Merchants",people:"People",army:"Army",settlers:"Settlers",priests:"Priests"},
-  op:{build:"builds",demolish:"demolishes",rename:"renames"},ev:{fire:"Great fire",earthquake:"Earthquake",plague:"Plague"},
-  evline:(y,t,h)=>`⚑ Year ${y} · ${t}${h?", "+h+" houses lost":""}`,round:r=>`Rejected in review round ${r}, then revised:`,
-  lens:{all:"All",water:"Water",food:"Grain",fac:"Factions",dis:"Disasters"},
-  lg:{water:s=>`Aqueducts · bridges · cisterns · baths<br>water capacity ${s.water.toLocaleString("en-US")}, population ${s.population.toLocaleString("en-US")}`,
-   food:s=>`Harbors · granaries · warehouses · markets<br>grain capacity ${s.food.toLocaleString("en-US")}, population ${s.population.toLocaleString("en-US")}`,
-   fac:"Coloured by the faction that proposed them (roads and walls included)",fire:"Houses lost to fire",clr:"Houses cleared for new building",plg:"Houses abandoned after plague",gone:"Vanished structures"},
-  yl:y=>y<=0?(y<0?`${-y} BC`:"Eve of the refounding"):`AF ${y}`,big:y=>y<0?(-y)+" BC":y,now:"present",
-  how:"Every heartbeat, ten years pass. Emperor, church, merchants, people and army each propose what to build; a rules engine written in code judges every proposal: is it on land, does it sit on another building, can a road reach it, is there enough water and grain. Rejected proposals stay on record in the Council tab. Houses grow along the streets by themselves; fires, earthquakes and plagues come from the dice, and nobody chooses them. Demolished walls and burned quarters never vanish: their foundations stay on the map.<br><br>The terrain is real: coastline from OpenStreetMap, elevation from SRTM; one map unit = 12 m.",
-  reason:r=>r.replace(/^.*?: /,"")}};
-let L=localStorage.getItem("lang")||((navigator.language||"").startsWith("zh")?"zh":"en");
-let D,names={},idx=0,timer=null,lens=localStorage.getItem("lens")||"all";if(!["all","water","food","fac","dis"].includes(lens))lens="all";
-const FC={emperor:"#7b3f8c",church:"#b8322a",merchants:"#2f7d6d",people:"#d29a2e",army:"#4a5a6a",settlers:"#8a6a4a",priests:"#e8dcb0"};
-{const st=document.createElement("style");st.textContent=Object.entries(FC).map(([f,c])=>
- `.lens-fac #city .f-${f}.fp,.lens-fac #city .f-${f} .fp{fill:${c};fill-opacity:1}.lens-fac #city .f-${f}.ri,.lens-fac #city .f-${f} .ri{stroke:${c};stroke-dasharray:none}`).join("");document.head.appendChild(st)}
-const svgs={};const getSvg=f=>svgs[f]||(svgs[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).catch(e=>{delete svgs[f];throw e}));
-function drawLens(){const t=T[L],st=$("stage");["all","water","food","fac","dis"].forEach(k=>st.classList.toggle("lens-"+k,k==lens));
-  $("lensb").innerHTML=Object.entries(t.lens).map(([k,v])=>`<button data-l="${k}" class="${k==lens?"on":""}">${v}</button>`).join("");
-  $("lensb").querySelectorAll("button").forEach(b=>b.onclick=ev=>{ev.stopPropagation();lens=b.dataset.l;localStorage.setItem("lens",lens);drawLens()});
-  if(!D){$("legend").innerHTML="";return}const s=D.eras[idx].stats,yr=D.eras[idx].to;let h="";
-  if(lens=="water"||lens=="food")h=t.lg[lens](s);
-  if(lens=="fac"){const live=D.structures.filter(x=>x.built<=yr&&(x.destroyed==null||x.destroyed>yr)&&x.type!="district"),n={};live.forEach(x=>n[x.faction]=(n[x.faction]||0)+1);
-    h=t.lg.fac+"<br>"+Object.keys(n).sort((a,b)=>n[b]-n[a]).map(f=>`<i style="background:${FC[f]||"#999"}"></i>${t.fac[f]||f} ${n[f]}`).join("<br>")}
-  if(lens=="dis")h=`<i style="background:#c8402a"></i>${t.lg.fire}<br><i style="background:#a99a8a"></i>${t.lg.clr}<br><i style="background:#9a8ab0"></i>${t.lg.plg}<br><i style="border:1px dashed #c8402a;background:none"></i>${t.lg.gone}`+
-    (D.eras[idx].events||[]).map(v=>`<br>${t.evline(v.year,t.ev[v.type],v.houses)}`).join("");
-  $("legend").innerHTML=h}
-const $=id=>document.getElementById(id);
-const fname=y=>"years/"+(L=="zh"?"zh/":"")+(y<0?"m"+String(-y).padStart(4,"0"):String(y).padStart(5,"0"))+".svg";
-const nm=s=>L=="zh"&&s.name_zh?s.name_zh:s.name;
-function setLang(l){L=l;localStorage.setItem("lang",l);document.documentElement.lang=l;const t=T[l];
-  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
-  $("lzh").classList.toggle("on",l=="zh");$("len").classList.toggle("on",l=="en");
-  $("play").textContent=timer?t.pause:t.play;if(D)show(idx);else drawLens()}
-$("lzh").onclick=()=>setLang("zh");$("len").onclick=()=>setLang("en");
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button,.pane").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.p).classList.add("on")});
-setLang(L);
-fetch("data.json").then(r=>r.json()).then(d=>{D=d;d.structures.forEach(s=>names[s.id]=s);
-  const sl=$("slider");sl.max=d.eras.length-1;sl.value=d.eras.length-1;
-  d.eras.forEach((e,i)=>{const t=document.createElement("span");t.className="tick";t.style.left=(d.eras.length>1?i/(d.eras.length-1)*100:0)+"%";t.textContent=e.to;$("tl").appendChild(t)});
-  show(d.eras.length-1);sl.oninput=()=>show(+sl.value)});
-function md(t){const tt=T[L];return t.replace(/^## .*$/m,"").trim().split(/\n\s*\n/).map(p=>"<p>"+p.replace(/\{\{(\w+)\}\}/g,(m,id)=>{const s=names[id];
-  if(!s)return id;const life=`${s.built}${s.destroyed!=null?" – "+s.destroyed:" – "+tt.now}`;
-  const hist=(s.history||[]).map(h=>h.year+": "+h.text).join("\n");return `<b class="ref" title="${life}\n${hist.replace(/"/g,"'")}">${nm(s)}</b>`})+"</p>").join("")}
-function show(i){idx=i;const e=D.eras[i],t=T[L],f=fname(e.to);
-  getSvg(f).then(x=>{if(fname(D.eras[idx].to)!=f)return;$("map").innerHTML=x;init()});drawLens();
-  $("title").textContent=L=="en"&&e.title_en?e.title_en:e.title;
-  $("yrs").textContent=`${t.yl(e.from)} — ${t.yl(e.to)}`;$("yearbig").innerHTML=`${t.big(e.to)}<small>${e.to>0?"ANNO FUNDATIONIS":"ANTE"}</small>`;
-  const s=e.stats,m=Math.max(s.food,s.water,s.population),loc=L=="zh"?"zh-CN":"en-US";
-  $("stats").innerHTML=`<span>${t.pop}</span><div class="bar"><i style="width:${s.population/m*100}%"></i></div><span>${s.population.toLocaleString(loc)}</span>
-   <span>${t.food}</span><div class="bar"><i style="width:${s.food/m*100}%"></i></div><span>${s.food.toLocaleString(loc)}</span>
-   <span>${t.water}</span><div class="bar w"><i style="width:${s.water/m*100}%"></i></div><span>${s.water.toLocaleString(loc)}</span>
-   <span>${t.houses}</span><span></span><span>${s.houses.toLocaleString(loc)} <small>(+${s.houses_added})</small></span>`;
-  const c=L=="en"?e.chronicle_en:e.chronicle;$("chron").innerHTML=c?md(c):`<p><i>${t.nochron}</i></p>`;
-  $("events").innerHTML=(e.events||[]).map(v=>`<p class="ev">${t.evline(v.year,t.ev[v.type],v.houses)}</p>`).join("");
-  const n=x=>names[x.id]?nm(names[x.id]):(L=="zh"&&D.names_zh&&D.names_zh[x.id])||x.name||x.id;
-  let h=e.accepted.map(a=>`<div class="act"><span class="f">${t.fac[a.faction]||a.faction}</span>${t.op[a.op]} ${n(a)}</div>`).join("");
-  h+=e.rejected.map(r=>`<div class="act rej"><span class="f">${t.fac[r.faction]||r.faction}</span>✕ ${n(r)}<small>${r.reasons.map(t.reason).join(L=="zh"?"；":"; ")}</small></div>`).join("");
-  (e.review_rounds||[]).forEach(rr=>{h+=`<div class="act" style="opacity:.65;margin-top:10px">${t.round(rr.round)}</div>`+rr.rejected.map(x=>`<div class="act rej" style="opacity:.75"><span class="f"></span>✕ ${x.id}<small>${x.reason} → ${x.fix}</small></div>`).join("")});
-  $("acts").innerHTML=h;}
-$("play").onclick=()=>{const t=T[L];if(timer){clearInterval(timer);timer=null;$("play").textContent=t.play;return}
-  $("play").textContent=t.pause;if(idx>=D.eras.length-1)show(0),$("slider").value=0;
-  timer=setInterval(()=>{if(idx>=D.eras.length-1){$("play").click();return}show(idx+1);$("slider").value=idx},1600)};
-let z=1,px=0,py=0,drag=null,inited=0;const st=$("stage"),im=$("map");
-const ap=()=>im.style.transform=`translate(${px}px,${py}px) scale(${z})`;
-st.addEventListener("wheel",ev=>{ev.preventDefault();const r=st.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;
-  const nz=Math.min(12,Math.max(1,z*(ev.deltaY<0?1.15:1/1.15)));px=mx-(mx-px)*nz/z;py=my-(my-py)*nz/z;z=nz;ap()},{passive:false});
-st.onmousedown=ev=>{if(ev.target.closest("#lens"))return;drag=[ev.clientX-px,ev.clientY-py];st.style.cursor="grabbing"};
-onmouseup=()=>{drag=null;st.style.cursor="grab"};
-onmousemove=ev=>{if(drag){px=ev.clientX-drag[0];py=ev.clientY-drag[1];ap()}};
-let tp=null;st.addEventListener("touchstart",ev=>{if(ev.touches.length==1)tp=[ev.touches[0].clientX-px,ev.touches[0].clientY-py]},{passive:true});
-st.addEventListener("touchmove",ev=>{if(tp&&ev.touches.length==1){ev.preventDefault();px=ev.touches[0].clientX-tp[0];py=ev.touches[0].clientY-tp[1];ap()}},{passive:false});
-function init(){if(inited)return;inited=1;const r=st.getBoundingClientRect();z=2.2;px=-r.width*0.62*z+r.width*0.5;py=-r.width*(400/1200)*z+r.height*0.5;ap()}
-</script>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Anthousa · 真实博斯普鲁斯地形上的自生长古城</div>
+        <h1>安托萨 · 活标本展厅</h1>
+        <p class="lead">
+          AI 提议，代码裁决；规则不为叙事让路。这里展示同一份 70 年历史底账派生出的三条端到端工程闭环——从规则引擎与编年史，到 9 模块并行 3D 与真户籍广场下午，再到 Isopolis 式等轴重绘与自动接缝闸门。
+        </p>
+      </div>
+      <div class="meta-links">
+        <a class="pill primary" href="living/nodes/nangang/forum.html">直接走进广场一个下午 →</a>
+        <a class="pill" href="https://github.com/changsheng0804-blip/anthousa-hark-CS" target="_blank" rel="noopener">GitHub 源码</a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="城市底账与工程摘要">
+      <div class="stat"><b>70 年</b><span>8 个时代 · 规则引擎全量重放</span></div>
+      <div class="stat"><b>158,697</b><span>建城第 70 年人口 · 17,633 座房屋</span></div>
+      <div class="stat"><b>302 人</b><span>广场下午真户籍演员 · 逐人对账</span></div>
+      <div class="stat"><b>3 条闭环</b><span>底账 · 多代理 3D · 等轴接缝闸门</span></div>
+    </section>
+
+    <h2>三分钟游览动线</h2>
+    <section class="grid">
+      <a class="card" href="living/nodes/nangang/forum.html">
+        <div class="thumb">
+          <img src="cs/lookdev/scene_forum/overview.jpg" alt="狄奥多西广场第65年的一个下午">
+          <span class="badge">推荐首站 · 活切片</span>
+        </div>
+        <div class="body">
+          <h3>狄奥多西广场 · 第 65 年的一个下午</h3>
+          <p>302 位出自户籍系统的真实市民在这里摆摊、代写状子、顶罐打水与赶集。指人说名字，推开 4 间柱廊铺面与纪功柱小门。</p>
+          <span class="cta">进入实时 3D 广场 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="living/nodes/nangang/iso.html">
+        <div class="thumb">
+          <img src="cs/lookdev/iso_repaint/nangang_mosaic.jpg" alt="南港第65年等轴手绘全图">
+          <span class="badge">闭环 3 · 等轴接缝闸门</span>
+        </div>
+        <div class="body">
+          <h3>南港 · 等轴手绘全图（第 65 年）</h3>
+          <p>全局正交 3D 相机分块渲染 → 半窗滑动图生图重绘 → 纠正窗修缝 + 空地色差自动闸门 v2。点开地标可直接跳进 3D 现场。</p>
+          <span class="cta">打开三级缩放全图 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="living/nodes/nangang/3d.html?shot=7">
+        <div class="thumb">
+          <img src="cs/lookdev/landmarks/forum/overview_r2.jpg" alt="南港3D地标与狄奥多西凯旋门">
+          <span class="badge">闭环 2 · 多代理 3D 契约</span>
+        </div>
+        <div class="body">
+          <h3>南港 · 实时 3D 与史诗地标</h3>
+          <p>原生 ES Module Three.js 拆成 9 个互不踩脚的独立模块，配 7 个定量 lookdev 验收机位；拖动年份滑块可看广场 57–64 年分期施工。</p>
+          <span class="cta">打开实时 3D（机位 7）→</span>
+        </div>
+      </a>
+
+      <a class="card" href="chronicle.html">
+        <div class="thumb">
+          <img src="cs/lookdev/r2/overview.jpg" alt="安托萨70年编年史与地图时间轴">
+          <span class="badge">闭环 1 · 规则底账源头</span>
+        </div>
+        <div class="body">
+          <h3>安托萨编年史 · 第 1–70 年演化</h3>
+          <p>真实博斯普鲁斯 OSM 海岸线 + SRTM 高程。查看每个十年的势力提案、驳回记录、火灾痕迹、水网与粮食供给图层。</p>
+          <span class="cta">打开编年史时间轴 →</span>
+        </div>
+      </a>
+    </section>
+
+    <h2>背后的方法论：多智能体协作 + 定量视觉品控</h2>
+    <section class="loops">
+      <div class="loop">
+        <b>1. 底账裁决（Single Source of Truth）</b>
+        <p>所有叙事、建筑与人物必须追溯到 <code>engine/build_all.py</code> 重放的事实账本，任何矛盾都会被 <code>engine/check.py</code> 与 <code>check_forum_cast.py</code> 拦下。</p>
+      </div>
+      <div class="loop">
+        <b>2. 模块契约 + 定量 Lookdev 门禁</b>
+        <p>遵循 <code>MODULE_CONTRACT.md</code>，多代理并行改 3D 模块；用轮廓 IoU、Lab L*、边缘密度、穿模检测与逐像素回归守住“改 A 不坏 B”。</p>
+      </div>
+      <div class="loop">
+        <b>3. 反馈沉淀定律 + 自动接缝闸门</b>
+        <p>每一次人类评语“再来”都反向沉淀为 <code>LAWS.md</code> 自动规则；等轴重绘以空地色差与跨缝边缘比自动打分，不靠肉眼盲赌。</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>安托萨（Anthousa）· 独立演进展示仓（历史全量快照封存于 <code>archive/2026-legacy</code> 分支）</span>
+      <span>本地一键离线验收：<code>python3 tools/verify_all.py</code></span>
+    </footer>
+  </div>
 </body>
 </html>

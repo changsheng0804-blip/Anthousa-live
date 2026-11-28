@@ -1,22 +1,107 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>南港 · 节点样板 3D</title>
+<title>南港 · 实时 3D 与地标</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#b9cbd0;font-family:"Noto Serif SC","Songti SC",serif;color:#2b2218}
-canvas{display:block;touch-action:none}
-#bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(250,244,230,.92);border:1px solid #b9a582;border-radius:14px;padding:8px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18)}
-#yr{width:min(56vw,420px)}#yl{min-width:72px;text-align:right;font-size:15px}
-#tag{position:fixed;left:12px;top:10px;background:rgba(250,244,230,.88);border:1px solid #b9a582;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.5;max-width:70vw}
-#tag a{color:#7a3e1c}#fps{position:fixed;right:10px;top:10px;font:12px monospace;background:rgba(250,244,230,.8);padding:2px 6px;border-radius:6px}
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #b9cbd0;
+    font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+    color: #2b2218;
+  }
+  canvas { display: block; touch-action: none; }
+  #nav {
+    position: fixed;
+    right: 12px;
+    top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 5;
+  }
+  #nav a {
+    font-size: 12px;
+    text-decoration: none;
+    color: #4a3a26;
+    background: rgba(250, 244, 230, .88);
+    border: 1px solid #b9a582;
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  #nav a.on {
+    background: #7a3e1c;
+    color: #fbf3e2;
+    border-color: #7a3e1c;
+  }
+  #fps {
+    font: 11px monospace;
+    background: rgba(250, 244, 230, .78);
+    padding: 3px 7px;
+    border-radius: 999px;
+    color: #6a5a40;
+  }
+  #bar {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    background: rgba(250, 244, 230, .92);
+    border: 1px solid #b9a582;
+    border-radius: 14px;
+    padding: 8px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  }
+  #yr { width: min(56vw, 420px); }
+  #yl { min-width: 76px; text-align: right; font-size: 15px; }
+  #tag {
+    position: fixed;
+    left: 12px;
+    top: 10px;
+    background: rgba(250, 244, 230, .88);
+    border: 1px solid #b9a582;
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: min(62vw, 480px);
+  }
+  #tag a { color: #7a3e1c; }
+  @media (max-width: 680px) {
+    #nav a.hide-sm { display: none; }
+    #tag { top: 46px; max-width: calc(100vw - 24px); }
+  }
 </style>
-<script type="importmap">{"imports":{"three":"../lib/three/three.module.js","three/addons/":"../lib/three/addons/"}}</script>
-</head><body>
-<div id="tag"><b>南港 · 3D</b>　和 2D 同一份节点数据，只换了渲染器。单指转、双指缩放平移。<a href="./">2D</a></div>
-<div id="fps"></div>
-<div id="bar"><span>年</span><input id="yr" type="range" min="0" max="70" step="1" value="60"><span id="yl">建城 60 年</span></div>
-<!-- CS 线 · 节点渲染器 3D（2026-10-17 起）：只吃 nodes.json。2026-10-20 lookdev 第 2 轮拆成 3d/ 下的 ES 模块：
-     3d/core.js 管渲染器/相机/机位钩子/年份重建，sky terrain water streets buildings props flora crowd 各管一份「样子」。
-     规矩和每个文件谁能改：docs/cs/lookdev/MODULE_CONTRACT.md。参数：?shot=N &clean=1 &still=1 &only=a,b &quality=preview|high -->
-<script type="module" src="3d/core.js"></script>
-</body></html>
+<script type="importmap">
+  {"imports":{"three":"../lib/three/three.module.js","three/addons/":"../lib/three/addons/"}}
+</script>
+</head>
+<body>
+  <nav id="nav" aria-label="视图切换">
+    <a href="../../../index.html">总览</a>
+    <a class="hide-sm" href="../../../chronicle.html">编年史</a>
+    <a href="iso.html">等轴图</a>
+    <a class="on" href="3d.html">南港 3D</a>
+    <a href="forum.html">广场下午</a>
+    <span id="fps"></span>
+  </nav>
+  <div id="tag">
+    <b>南港 · 实时 3D</b>　9 模块契约渲染器，拖动年份看建造史。机位：
+    <a href="?shot=1">港</a> · <a href="?shot=2">主街</a> · <a href="?shot=4">粮仓</a> ·
+    <a href="?shot=5">纪功柱</a> · <a href="?shot=6">宁芙殿</a> · <a href="?shot=7">凯旋门</a>
+  </div>
+  <div id="bar">
+    <span>年</span>
+    <input id="yr" type="range" min="0" max="70" step="1" value="60">
+    <span id="yl">建城 60 年</span>
+  </div>
+  <!-- 参数：?shot=N &clean=1 &still=1 &only=a,b &quality=preview|high -->
+  <script type="module" src="3d/core.js"></script>
+</body>
+</html>

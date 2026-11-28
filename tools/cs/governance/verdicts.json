@@ -1,0 +1,295 @@
+{
+ "说明": "所有者的评语账。machine = 交付时机器验收结果；owner = 留 / 再来 / 待评；再来且 machine=pass 就是一次「假成功」，必须写 check：从那次假成功长出来的检查项名字（accept.py 里 rec 的名字，或独立检查脚本）。",
+ "verdicts": [
+  {
+   "v": "cs1",
+   "q": "xerolophos",
+   "date": "2026-10-12",
+   "what": "敲门问话",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs2",
+   "q": "xerolophos",
+   "date": "2026-10-12",
+   "what": "跟一个人过一生、跨户婚姻",
+   "machine": "pass",
+   "owner": "再来",
+   "issue": "想法留，但露得太多",
+   "check": "敲门卡一眼只露一件事",
+   "script": "tools/cs/check_card.js"
+  },
+  {
+   "v": "cs3",
+   "q": "xerolophos",
+   "date": "2026-10-12",
+   "what": "收紧的卡片：一句现在、一个钩子、后来呢",
+   "machine": "pass",
+   "owner": "待评"
+  },
+  {
+   "v": "cs4",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "生产线第一个街区：南港",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs5",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "粮脉（按钮 + 金线流程图）",
+   "machine": "pass",
+   "owner": "再来",
+   "issue": "看不懂要干嘛；脉应该是地下管线，不该浮上来让人看",
+   "check": "脉不露面"
+  },
+  {
+   "v": "cs6",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "粮船日",
+   "machine": "pass",
+   "owner": "待评"
+  },
+  {
+   "v": "cs7",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "打通：心跳位置从底账算 + 画照配方局部重铺",
+   "machine": "pass",
+   "owner": "再来",
+   "issue": "人从海里走过去：码头人群走直线，水和船对人没有约束",
+   "check": "check_fleet.js 人不下水、船不上岸",
+   "script": "tools/cs/check_fleet.js"
+  },
+  {
+   "v": "cs8",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "人走的网：陆地+港墙顶，水里不能走",
+   "machine": "pass",
+   "owner": "再来",
+   "issue": "还有人在海里走（底账的岸和画上的岸对不上）；船太快",
+   "check": "check_fleet.js 人只走底账和画都是陆地的格子、船速上限",
+   "script": "tools/cs/check_fleet.js"
+  },
+  {
+   "v": "cs9",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "人走的网同时服从底账和画；船按水路长短慢慢进港",
+   "machine": "pass",
+   "owner": "再来",
+   "issue": "街上的人还在海里走：city.json 的路是别的街区抄来的",
+   "check": "check_fleet.js 街的每个点都在人走的网上",
+   "script": "tools/cs/check_fleet.js"
+  },
+  {
+   "v": "cs10",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "街从底账长、切掉水里的几截；街上的人和摊子不下水",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs11",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "街上的人（520）和摊子（420）全街走一遍，偏到水里就回街心",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs12",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "画上的宽街补进人走的街网：街上的人和摊子沿宽街也有",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs13",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "画上的栈桥并进人走的网（人走得上栈桥）",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs14",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "港口的口子按画上围墙的缺口定；两艘船开进港里",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs15",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "大船进港最后一段匀减速、船的真实速度不过 450；散场分三拨（16.8 / 17.3 / 17.8 点）",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs16",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "会动的东西登记册：炊烟、工地上的人、面包房炉烟不再落在水里；每种会动的东西都有在水/在陆检查",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs17",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "画上的栈桥尖端和半腰有人站（5 个站位）；栈桥上的人扛包不跨水",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs18",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "每座栈桥都有人（站位每个至少 2 人，沿栈桥走过去）",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs19",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "工厂定律 laws.py + 查收图 review.py；剔掉被当成栈桥的船",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs20",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "蒙版生成：60 年画按底账草图重画（定律四 331→56）；真栈桥 5 个，栈桥检查恢复严格",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs21",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "40/50 年画也按底账草图重画 + 蒙版合成；定律四改成必须过（965→0）",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs22",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "码头逐年长：栈桥 39/44/47/60 年一座座建成，建前两年是工地",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs23",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "码头完善：没建成的栈桥从同画就近干净海面借水羽化盖住（不再色块）；工地加木料垛、石堆",
+   "machine": "pass",
+   "owner": "留",
+   "issue": "",
+   "check": ""
+  },
+  {
+   "v": "cs24",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "码头：没建成的栈桥连同靠在边上的画上的船一起藏；补丁校色预制（dock_patch.py）",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs25",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "船多少跟着码头长：岸线（港墙段+建成栈桥两边）够几条来几条，33年3条→60年8条；扛包人数按船数比例",
+   "machine": "pass",
+   "owner": "待评"
+  },
+  {
+   "v": "cs26",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "分区：照上游 district_rules.py 的判法顺序，前加码头货栈、仓场；从底账推，远看写街区名，敲门卡说住在哪一带",
+   "machine": "pass",
+   "owner": "待评"
+  },
+  {
+   "v": "cs27",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "货栈长屋：码头货栈/仓场一带小房子用空地底图抹掉，换成按团切出的长屋（halls.py），屋间留巷",
+   "machine": "pass",
+   "owner": "留"
+  },
+  {
+   "v": "cs28",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "按街道、街区分区（取上游 v23 做法）：主街切大格→顺街/顺港岸开巷切街区→街区整块定性→货栈街区整块翻建成成排长屋",
+   "machine": "pass",
+   "owner": "待评"
+  },
+  {
+   "v": "cs29",
+   "q": "nangang",
+   "date": "2026-10-12",
+   "what": "按街道重排 + 道路系统同步上游（streets_ng.py 取自 streets_xero.py，house_types.py，页面画法取自上游 v25）；地面 ground_K 抹掉画上小房子",
+   "machine": "pass",
+   "owner": "待评"
+  },
+  {
+   "v": "nodes1",
+   "q": "nangang",
+   "date": "2026-10-17",
+   "what": "节点样板：底账→节点→渲染器，无栅格（tools/cs/nodes）",
+   "machine": "无机器验收（新架构，perf 基线见 tools/cs/nodes/README.md）",
+   "owner": "留",
+   "issue": "效果好多了"
+  },
+  {
+   "v": "scroll1",
+   "q": "nangang",
+   "date": "2026-10-17",
+   "what": "长卷：斜俯正交 + 线稿淡彩后期 + 界画水纹 + 粮船日（nodes/nangang/scroll.html）",
+   "machine": "无机器验收",
+   "owner": "留",
+   "issue": "确实好不少"
+  },
+  {
+   "v": "3d-forum",
+   "q": "nangang",
+   "date": "2026-10-20",
+   "what": "3D 地标第 3 座：狄奥多西广场（两层柱廊 + 西侧凯旋门棍棒束柱 + 东门楼 + 57–64 年施工），机位 7（docs/living/nodes/nangang/3d.html?shot=7，提交 2c1ef23）",
+   "machine": "无机器验收（match.py 机位 2–4、6 逐像素不变；帧率待 Mac 实测）",
+   "owner": "留",
+   "issue": "就这样（侧门不改）"
+  },
+  {
+   "v": "forum_scene_98f445b",
+   "machine": "过",
+   "owner": "留",
+   "issue": "主人 2026-11-05：这感觉很不错啊"
+  },
+  {
+   "v": "prune_20261127",
+   "q": "nangang",
+   "date": "2026-11-27",
+   "what": "修剪：大瘦身与开源收口（封存 legacy 到 archive/2026-legacy，主干 604MB→44MB，聚焦 3 条活标本，修复 zoning.py 跨平台排序、CI、flags、统一门户、forum/iso 体验升级）",
+   "machine": "verify_all.py 全过",
+   "owner": "留",
+   "issue": "双仓开源标杆冲刺收口"
+  }
+ ]
+}

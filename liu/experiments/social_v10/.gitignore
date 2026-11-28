@@ -1,4 +1,0 @@
-.cache/
-__pycache__/
-sweep/*.log
-sweep/*.err

@@ -70,7 +70,7 @@ def _near(pts, P, scale):
 
 
 def _rank(v):
-    r = np.argsort(np.argsort(v)); return r / max(1, len(v) - 1)
+    r = np.argsort(np.argsort(v, kind='stable'), kind='stable'); return r / max(1, len(v) - 1)
 
 
 def _noise(seed, P, cell=220):
@@ -134,7 +134,7 @@ def zone(POOL, D, Y, piers, fount, elev, q):
     # 配额分配：分数从高到低（行当之间用分数排名比，避免某一行当权重大就全吃掉）
     R = np.vstack([_rank(S[k]) for k in range(len(names))])
     left = {t: int(round(QT[t] * N)) for t in names}; out = {}
-    order = np.argsort(-R, axis=None)
+    order = np.argsort(-R, axis=None, kind='stable')
     taken = {t: [] for t in SPREAD}
     for flat in order:
         k, i = divmod(int(flat), N); t = names[k]
